@@ -72,19 +72,19 @@ The agent learns the value of taking an action in a particular state by interact
 
 The Q-learning update rule is:
 
-\[
+$$
 Q(s,a) \leftarrow Q(s,a) + \alpha
-[r + \gamma \max_{a'}Q(s',a') - Q(s,a)]
-\]
+\left[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\right]
+$$
 
 Where:
 
-- \(Q(s,a)\): Current Q-value for the state-action pair.
-- \(\alpha\): Learning rate.
-- \(r\): Reward received after taking the action.
-- \(\gamma\): Discount factor.
-- \(s'\): Next state.
-- \(\max_{a'}Q(s',a')\): Highest estimated future Q-value in the next state.
+- $Q(s,a)$: Current Q-value for the state-action pair.
+- $\alpha$: Learning rate.
+- $r$: Reward received after taking the action.
+- $\gamma$: Discount factor.
+- $s'$: Next state.
+- $\max_{a'} Q(s',a')$: Highest estimated future Q-value in the next state.
 
 The agent updates its Q-values after every action. When it reaches the goal, the future Q-value is set to zero because there are no further actions to take in the terminal state.
 
