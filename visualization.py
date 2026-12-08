@@ -94,5 +94,8 @@ def plot_policy(policy, env):
             else:
                 ax.text(x, y, cell, ha="center", va="center",
                         fontsize=20)
-
+    plt.savefig("results/learned_policy.png", dpi=300)
     plt.show()
+
+policy = get_policy(agent, env)
+plot_policy(policy, env)
