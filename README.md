@@ -126,10 +126,10 @@ gridworld-q-learning/
 ├── train.py
 ├── evaluate.py
 ├── visualization.py
+├── random_baseline.py
 │
 ├── q_table.npy
 ├── README.md
-└── report.md
 ```
 
 ### File Descriptions
@@ -157,7 +157,7 @@ gridworld-q-learning/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Tsion2116/gridworld-q-learning.git
 cd gridworld-q-learning
 ```
 
