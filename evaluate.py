@@ -9,7 +9,7 @@ agent = QLearningAgent(env)
 agent.q_table = np.load("q_table.npy")
 agent.epsilon = 0
 
-num_episodes = 10
+num_episodes = 100
 rewards = []
 steps_per_episode = []
 successes = []
