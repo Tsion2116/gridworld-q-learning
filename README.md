@@ -205,4 +205,51 @@ python3 visualization.py
 ```
 
 The visualization displays the agent's preferred action in each cell, along with the starting position, goal, and obstacles.
+## 7. Evaluation Results
 
+After training the agent for 1,000 episodes, I evaluated its performance over 100 episodes.
+
+The evaluation was performed with epsilon set to 0, meaning the agent selected the action with the highest Q-value rather than exploring randomly.
+
+### Evaluation Metrics
+
+| Metric | Result |
+|---|---:|
+| Number of evaluation episodes | 100 |
+| Success rate | 100% |
+| Average reward | 93.0 |
+| Average steps | 8.0 |
+
+### Results Discussion
+
+The agent achieved a 100% success rate, reaching the goal in all 100 evaluation episodes.
+
+The average reward was 93.0, while the average number of steps was 8.0. Since eight movements are the minimum possible number of steps from the starting position to the goal in this grid, the results indicate that the agent learned an efficient path.
+
+These results show that the agent successfully learned a policy for navigating the environment and avoiding unnecessary movements.
+
+## 8. Visualization
+
+The learned policy is extracted from the Q-table by selecting the action with the highest Q-value for each state.
+
+The visualization uses arrows to represent the agent's preferred actions:
+
+| Symbol | Meaning |
+|---|---|
+| ↑ | Move Up |
+| ↓ | Move Down |
+| ← | Move Left |
+| → | Move Right |
+| S | Starting Position |
+| G | Goal Position |
+| X | Obstacle |
+
+The visualization provides a way to observe the policy learned by the agent and understand how it chooses actions in different states.
+
+**Learned Policy Visualization**
+
+![Learned Policy](results/learned_policy.png)
+
+## References
+
+Sutton, R. S., & Barto, A. G. (2018). *Reinforcement Learning: An Introduction* (2nd ed.). MIT Press.
