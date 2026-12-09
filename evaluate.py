@@ -35,8 +35,9 @@ for episode in range(num_episodes):
         if terminated or truncated:
             break
 
+    if terminated:
+        steps_per_episode.append(steps)
     rewards.append(episode_reward)
-    steps_per_episode.append(steps)
     successes.append(1 if terminated else 0)
 
 print("Evaluation Results")
