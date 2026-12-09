@@ -95,9 +95,12 @@ I used an epsilon-greedy strategy to select actions.
 - **Exploration:** The agent selects a random action to explore the environment.
 - **Exploitation:** The agent selects the action with the highest Q-value based on what it has learned.
 
-At the beginning of training, epsilon is set to 1.0, meaning the agent initially explores the environment. Epsilon gradually decreases during training until it reaches a minimum value of 0.01.
+At the beginning of training, epsilon is set to 1.0, meaning the agent initially explores the environment. After every episode (not every step), epsilon is decayed multiplicatively and clipped at a floor:
 
-This allows the agent to explore more at the beginning and increasingly use its learned knowledge as training progresses.
+epsilon <- max(min_epsilon, epsilon * epsilon_decay)
+
+With the baseline decay of 0.9995 per episode, epsilon after 1,000 episodes is 0.9995^1000 ≈ 0.61, so the 0.01 floor is not reached during baseline training and the agent is still exploring about 60% of the time at the end. This is why the baseline training reward plateaus near 45 instead of near the greedy return of 93. Evaluation always uses epsilon = 0. A faster decay such as 0.995 reaches the floor after roughly 900 episodes (see the experiments below).
+
 
 ## 4. Hyperparameters
 
