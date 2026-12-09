@@ -99,7 +99,7 @@ At the beginning of training, epsilon is set to 1.0, meaning the agent initially
 
 epsilon <- max(min_epsilon, epsilon * epsilon_decay)
 
-With the baseline decay of 0.9995 per episode, epsilon after 1,000 episodes is 0.9995^1000 ≈ 0.61, so the 0.01 floor is not reached during baseline training and the agent is still exploring about 60% of the time at the end. This is why the baseline training reward plateaus near 45 instead of near the greedy return of 93. Evaluation always uses epsilon = 0. A faster decay such as 0.995 reaches the floor after roughly 900 episodes (see the experiments below).
+With the baseline decay of 0.9995 per episode, epsilon after 1,000 episodes is 0.9995^1000 ≈ 0.61, so the 0.01 floor is not reached during baseline training and the agent is still exploring about 60% of the time at the end. This is why the baseline training reward plateaus near 45 instead of near the greedy return of 93. Evaluation always uses epsilon = 0. A faster decay such as 0.995 reaches the floor after roughly 900 episodes.
 
 
 ## 4. Hyperparameters
